@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import proofs from './proofs.json'
-import { PROGRAM_ID, CONFIG, ADMIN, REPO, CLUSTER, CA, solscan } from './config.js'
-import { A } from './App.jsx'
+import { PROGRAM_ID, CONFIG, ADMIN, REPO, X_URL, CLUSTER, CA, solscan } from './config.js'
+import { A, XLogo } from './App.jsx'
 
 const S = [
   ['what', 'what qed is'],
@@ -30,11 +30,12 @@ export function Docs() {
         <div className="ra"><small>program</small><Addr k={PROGRAM_ID} /></div>
         <div className="ra"><small>config</small><Addr k={CONFIG} /></div>
         <div className="ra"><small>admin + platform fee</small><Addr k={ADMIN} /></div>
+        {REPO && <div className="ra"><small>source code</small><a className="addr" href={REPO} target="_blank" rel="noreferrer">{REPO.replace('https://', '')}</a></div>}
         <a className="btn ghost wide" href="#verify">check it yourself</a>
       </div></aside>
       <article className="dbody">
         <h1 className="ph">docs</h1>
-        <p className="lede">qed is an open-source launchpad on solana, written in lean 4 and compiled with lean-svm. this page covers how it works, every fee, every address and how to check all of it yourself.</p>
+        <p className="lede">qed is an open-source launchpad on solana, written in lean 4 and compiled with lean-svm. this page covers how it works, every fee, every address and how to check all of it yourself.{REPO && <> the full source code is public: <a className="u" href={REPO} target="_blank" rel="noreferrer">{REPO.replace('https://', '')}</a>.</>}</p>
 
         <h2 id="what">what qed is</h2>
         <p>anyone can launch a coin on qed. the person who launches it (the dev) picks a fee from 0 to 5% and decides where it goes: to the coin's holders, to themselves, or split between the two. every buy and every sell pays that fee, plus a 1% platform fee to qed.</p>
@@ -119,7 +120,8 @@ export function Docs() {
           <div><span>config</span><Addr k={CONFIG} /></div>
           <div><span>admin, platform fees, keeper and upgrade authority</span><Addr k={ADMIN} /></div>
           {CA && <div><span>$QED</span><Addr k={CA} kind="token" /></div>}
-          {REPO && <div><span>source</span><a className="addr" href={REPO} target="_blank" rel="noreferrer">{REPO.replace('https://', '')}</a></div>}
+          {REPO && <div><span>source code (open source)</span><a className="addr" href={REPO} target="_blank" rel="noreferrer">{REPO.replace('https://', '')}</a></div>}
+          {X_URL && <div><span>updates</span><a className="addr xh" href={X_URL} target="_blank" rel="noreferrer" aria-label="qed on x"><XLogo s={13} />{X_URL.split('/').pop()}</a></div>}
         </div>
         <p>one wallet holds the admin role: it claims the platform fee, runs the payout keeper and can upgrade the program. the dev of each coin is the only wallet that can claim that coin's dev fee.</p>
 

@@ -300,3 +300,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .lwrap{grid-template-columns:minmax(0,1fr) minmax(0,600px)}
 .lcopy .prev,.lsteps{max-width:none}
 @media (max-width:900px){.act .rw .mono{font-size:12px}.act .rh,.act .rw{gap:8px}}
+.xh{display:inline-flex;align-items:center;gap:8px}
+/* phones last, so no earlier desktop rule wins */
+@media (max-width:900px){.lwrap,.cwrap,.cgrid,.docs{grid-template-columns:minmax(0,1fr)}.lcopy,.lcard{position:static}}
+@media (max-width:900px){.fin{grid-template-columns:minmax(0,1fr)}.foot nav{flex-wrap:wrap;gap:14px 22px}}

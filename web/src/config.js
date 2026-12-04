@@ -4,8 +4,8 @@ export const API = import.meta.env.VITE_API ?? 'http://localhost:8787'
 export const PROGRAM_ID = import.meta.env.VITE_PROGRAM_ID ?? '9ovbtcTsP69s3hWSX8JieT7mQH9HsxHpq9qPAzCt1LBn'
 export const CONFIG = import.meta.env.VITE_CONFIG ?? '2yCq2He1dp4uTvngHrnogiW2qFk2qew2LH51m8ggnUVp'
 export const ADMIN = import.meta.env.VITE_ADMIN ?? 'Fh1afMKhr1RDZE2ASmL1cbt6zCGfgakpBZukAK8pBP55'
-export const REPO = import.meta.env.VITE_REPO ?? ''   // the public repo, once the org exists
-export const X_URL = import.meta.env.VITE_X ?? ''     // the project's x account
+export const REPO = import.meta.env.VITE_REPO ?? 'https://github.com/qedtech-lab/qed'   // the public repo
+export const X_URL = import.meta.env.VITE_X ?? 'https://x.com/qeddotfun'     // the project's x account
 export const CA = import.meta.env.VITE_CA ?? ''       // $QED, once launched
 export const UPLOAD = import.meta.env.VITE_UPLOAD ?? '/api/upload'
 

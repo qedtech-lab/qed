@@ -179,8 +179,8 @@ function Footer() {
   return (
     <footer className="foot"><div className="fin">
       <A className="brand" to="/"><img src="/mark.svg" alt="" width="22" height="22" />qed</A>
-      <nav><A to="/coins">coins</A><A to="/launch">launch</A><A to="/docs">docs</A>{REPO && <a href={REPO} target="_blank" rel="noreferrer">code</a>}{X_URL && <a href={X_URL} target="_blank" rel="noreferrer" aria-label="qed on x"><XLogo s={14} /></a>}</nav>
-      <p className="mu">an open-source launchpad written in lean. the rules on this page are checked on every build.</p>
+      <nav><A to="/coins">coins</A><A to="/launch">launch</A><A to="/docs">docs</A>{REPO && <a href={REPO} target="_blank" rel="noreferrer">source code</a>}{X_URL && <a className="xh" href={X_URL} target="_blank" rel="noreferrer" aria-label="qed on x"><XLogo s={14} />{X_URL.split('/').pop()}</a>}</nav>
+      <p className="mu">qed is open source and written in lean. the rules on this site are checked on every build.</p>
     </div></footer>
   )
 }
