@@ -1,0 +1,185 @@
+{
+  "what": "qed keeper devnet test: two payout rounds on a fresh test coin, run in steps (off, killed mid-round, restarted, rerun, a payout made to fail, a lost holder list)",
+  "cluster": "devnet",
+  "program": "9ovbtcTsP69s3hWSX8JieT7mQH9HsxHpq9qPAzCt1LBn",
+  "keeper": "Fh1afMKhr1RDZE2ASmL1cbt6zCGfgakpBZukAK8pBP55",
+  "curve": "6A6Due65LLLXF46HYo2aMe9YnyCmCaXBAbCq3dKoHLUi",
+  "mint": "7pt5tJMtKc3fDjjGE7TUxr57kp5B3TNYxfdHSErQMkPn",
+  "wallets": {
+    "a": "6JdHES7z2HHFZVYEf7dpbDQwyx1ykHUhy6HXZUHVMY3Q",
+    "b": "2CNeMRyUhh6m8jR97VN9XfbxYXRLAJuCzgNawXin8WXL",
+    "trader": "5hGKb6iNdQLAXwnfC5uwkjnbdjDNoJBhysHZVPx9rkC2",
+    "dust": "CDfVeSw6yfTva3iXDCv8TYqL7SwMQmpoKYokbwUJ47CY",
+    "zeroSol": "9hD5mLt5bBhRVkUfjYxC7RaooHdt1qA5gp3KeSat2GqC"
+  },
+  "setupSigs": {
+    "fund_a": "KxhY3KjLRENpYRcspuoF2F6rUpEHz28gjAgded2FxkK413TDwwVzb9DCNrs3Tb89dGKToNuM91cr4Q49sEKXXdy",
+    "fund_b": "4CE7keTU6FaSFWVLVSo9ATtdCZQhFzb9SKdH2AqoULiNKwLVAuQ7aysmwjcVUSkAPTyWaMRdcxsuCCPFDdEXfG5L",
+    "fund_dust": "5NCpNwkvfHasmUqwHn8P3oDha2zXTX9qwrrPyUpqpeSCedozzqfBpxyVsAbRWJ5CToXYiBqqa4mLPKNE181uQ6b7",
+    "fund_d": "3mf8K4qefxr7zPZCJJEz7JLWY2eAEm7zTDWG6fFJoTnvLxMGrXpMc8kqyEuFzRxShsP9eaRmSN1PtMtvosPyBSAe",
+    "launch": "45sznd16JeoU1NXQrRqkPjMsk2zPeg1Jr7aYd2zgXvSAUgbgUBGESJs6ot4Jnrhu4ywrLJkeMPubAA3D59zGcH8d",
+    "buy_a": "gKt946XpN2JfHrFBNhSoGPqz5B6pj1FJgqKZKAyLTXDQQPdrwyemcvzGf11jX7CCMmtw1mkvixQDhb5qvGxu9HH",
+    "buy_b": "5gVisxRdntqsXfx4chZexSpsKEDJRaT9qpsLYg1gSZpxNAzNaq1b3TM48rbHU1jQThwCgLFLFEVVa2QPgsTjpdtr",
+    "buy_dust": "4i6U1Ki8E13auuiNDrasauqocN9DtFWLvncLqQU48ZPhUCp3E12QxQMXfewgA1f7b9j8DmZqtvE5HQDzQaoFpb3M",
+    "buy_d": "4iZwcyUdN98wdXonZDcbgY7h7cQEyAhEqkbvj3CwiqzkVwZ3bhVKqUCTf1NjRLSuPuYmGiX7KgsdiaQ3PnTQBBmo",
+    "buy_trader": "5ywRRKsxaDyguaxuQMRFbJgTCNzEurhrTBVYBRoUtC5xcoWr8uUPYJphT6Xc5ETDh66ErAaoFAAf2FSURUHKM3jv",
+    "move_to_empty": "5aY9cT15MnNmcfxY9o2r99asLKCfJvjc1ZJBc9Kd3xGfEy8JCWPWMJYkewBCVEyNRV4YYadRpweeVx6u3AP7fKdD",
+    "sell_trader": "4YXjhtKL8VgsgciHLf4CfKwTW1gbGEz69FEE9qzEVV9y8khE1LX2FbTU6PUT9nEL4fJefuL6Kq1A1tWgFJV97WMw",
+    "buy_a_2": "4Z9SiHk6DnFbtMdtEgsDKyyp7HeVARjsea48cXN3GeTeDrSb1pRP3or2ibRvs4yYEsmEjgkK4LtgWz1Gm5TRVgBj",
+    "buy_b_2": "5qJ58URuX49WffPCx7Vgok3CXSwcgnCfviiS6PcMiJn4yGSazNLn8kQCLr1E6AB1CcmFiHCgwnQujZ77gTpa11jP",
+    "sell_trader_2": "WKZd5vLZFj7H9m5irRsxbKaHozpNpXcQijKC2JcU2Gpp67EKUwyzVEN5KCUDzvPoJbvHH7Rh7p6vEGEtCycFrVg",
+    "buy_trader_2": "4R3RoSww4bvkHPxQmEDE5TRmEHBjuzbogEMwKqn32iZLTwMthgA3zTtKf9twKfAyFKVjC1VKubUhHqKPqdHfpPUZ"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "env": "KEEPER_ENABLED unset",
+      "result": "no key loaded, keeper wallet signature count 34 before and after"
+    },
+    {
+      "run": 2,
+      "env": "KEEPER_ENABLED=1 BATCH=2 TEST_STOP_AFTER_TXS=1",
+      "result": "startRound 4AcejXsaâ€¦, paid 2 holders in one tx (3,971,537 lamports), process killed mid-round (exit 3)"
+    },
+    {
+      "run": 3,
+      "env": "KEEPER_ENABLED=1 (restart)",
+      "result": "resumed the same round from chain, no second startRound, paid the 1 holder left (1,130,613 lamports)"
+    },
+    {
+      "run": 4,
+      "env": "KEEPER_ENABLED=1 (rerun inside the interval)",
+      "result": "0 to pay, nothing sent"
+    },
+    {
+      "run": 5,
+      "env": "KEEPER_ENABLED=1 INTERVAL_SEC=300 BATCH=3 TEST_BAD_PAYOUT=1 (after more trades)",
+      "result": "second round QuuA6X1C…: the batch failed in simulation because its first payout asked for more than the holder's share; retried one by one: that payout failed and was logged, the other 2 holders were paid (787,079 lamports)"
+    },
+    {
+      "run": 6,
+      "env": "KEEPER_ENABLED=1, the round's saved holder list deleted",
+      "result": "resumed, payouts read back from chain matched the curve's roundPaid, no holder list so nothing more paid; the failed holder's share stays in the pot for the next round"
+    }
+  ],
+  "rounds": [
+    {
+      "startRound": "4AcejXsaT4xSaTFZbCvsGieWtMBGaYAmxQyjjNtPDB8BMf2hUtWyeUT1fjrdPskqk7qrSYUpHBymiXf113SWQNsx",
+      "payouts": [
+        {
+          "holder": "6JdHES7z2HHFZVYEf7dpbDQwyx1ykHUhy6HXZUHVMY3Q",
+          "tokenAccount": "CBmTSseiNx8EuVhgwcesqD1mWpexZo4BUDDBSLQiszbD",
+          "lamports": "2271580",
+          "sig": "4Pkv8Jz8pSuiFJxoG1NoUBbeXAr8RTWWJkmyL7uUkqfeoYrYXNmdXjiKkqLMRpuo7rJ6UVecqLCayPEJJ1X8dVSV",
+          "who": "a"
+        },
+        {
+          "holder": "2CNeMRyUhh6m8jR97VN9XfbxYXRLAJuCzgNawXin8WXL",
+          "tokenAccount": "FX8KX1i6Fxcyko1uagw3MspcnArBrXUoGtCwX2hTHKkB",
+          "lamports": "1699957",
+          "sig": "4Pkv8Jz8pSuiFJxoG1NoUBbeXAr8RTWWJkmyL7uUkqfeoYrYXNmdXjiKkqLMRpuo7rJ6UVecqLCayPEJJ1X8dVSV",
+          "who": "b"
+        },
+        {
+          "holder": "5hGKb6iNdQLAXwnfC5uwkjnbdjDNoJBhysHZVPx9rkC2",
+          "tokenAccount": "2XRbVVRc9Q9y8GkrhCEARDF7ifd5v79jnPAmwzRChLv6",
+          "lamports": "1130613",
+          "sig": "4nkQECD2Y21wrpFjrZHyZUMazma8nW9MYUDASKAUvqDSDkTVhBDeSvLARx9niD8wHi5hg4Y3pBx9EQuwXTKyXfpK",
+          "who": "trader"
+        }
+      ],
+      "roundPot": "5273670",
+      "roundSupply": "2906078523690",
+      "paidTotal": "5102150"
+    },
+    {
+      "startRound": "QuuA6X1CEmFZ9JriUEhX791ckAiV1JrJSy2u3Vri7KoQ2dN24NNL73fg5PXsJnVg6k4J4hfryKDCse4qHKCiVjw",
+      "payouts": [
+        {
+          "holder": "2CNeMRyUhh6m8jR97VN9XfbxYXRLAJuCzgNawXin8WXL",
+          "tokenAccount": "FX8KX1i6Fxcyko1uagw3MspcnArBrXUoGtCwX2hTHKkB",
+          "lamports": "501276",
+          "sig": "4i8kuxp6qtB5i1CUBiJx2GiKnfw6TN6wYHyeh3WN5tjt11tHrr5hgrdMSFM1jtpygx3NPx1XuYvPcCpQ7igfR9ct",
+          "who": "b"
+        },
+        {
+          "holder": "5hGKb6iNdQLAXwnfC5uwkjnbdjDNoJBhysHZVPx9rkC2",
+          "tokenAccount": "2XRbVVRc9Q9y8GkrhCEARDF7ifd5v79jnPAmwzRChLv6",
+          "lamports": "285803",
+          "sig": "2zccDH7TZ5u419FHxz83ZUMgst3QYh75ovTGPDBSxAL141CYSypPZNp5mKwfPdcsobpAp77abq8v1b51doL33gCy",
+          "who": "trader"
+        }
+      ],
+      "roundPot": "1547755",
+      "roundSupply": "3372937595153",
+      "paidTotal": "787079"
+    }
+  ],
+  "failedSends": [
+    {
+      "round": "QuuA6X1CEmFZ9JriUEhX791ckAiV1JrJSy2u3Vri7KoQ2dN24NNL73fg5PXsJnVg6k4J4hfryKDCse4qHKCiVjw",
+      "status": "failed",
+      "payouts": [
+        {
+          "holder": "6JdHES7z2HHFZVYEf7dpbDQwyx1ykHUhy6HXZUHVMY3Q",
+          "tokenAccount": "CBmTSseiNx8EuVhgwcesqD1mWpexZo4BUDDBSLQiszbD",
+          "lamports": "2265059",
+          "who": "a"
+        },
+        {
+          "holder": "2CNeMRyUhh6m8jR97VN9XfbxYXRLAJuCzgNawXin8WXL",
+          "tokenAccount": "FX8KX1i6Fxcyko1uagw3MspcnArBrXUoGtCwX2hTHKkB",
+          "lamports": "501276",
+          "who": "b"
+        },
+        {
+          "holder": "5hGKb6iNdQLAXwnfC5uwkjnbdjDNoJBhysHZVPx9rkC2",
+          "tokenAccount": "2XRbVVRc9Q9y8GkrhCEARDF7ifd5v79jnPAmwzRChLv6",
+          "lamports": "285803",
+          "who": "trader"
+        }
+      ],
+      "error": "Simulation failed. "
+    },
+    {
+      "round": "QuuA6X1CEmFZ9JriUEhX791ckAiV1JrJSy2u3Vri7KoQ2dN24NNL73fg5PXsJnVg6k4J4hfryKDCse4qHKCiVjw",
+      "status": "failed",
+      "payouts": [
+        {
+          "holder": "6JdHES7z2HHFZVYEf7dpbDQwyx1ykHUhy6HXZUHVMY3Q",
+          "tokenAccount": "CBmTSseiNx8EuVhgwcesqD1mWpexZo4BUDDBSLQiszbD",
+          "lamports": "2265059",
+          "who": "a"
+        }
+      ],
+      "error": "Simulation failed. "
+    }
+  ],
+  "curveNow": {
+    "roundPot": "1547755",
+    "roundPaid": "787079",
+    "roundSupply": "3372937595153",
+    "holdersPotLeft": "760676"
+  },
+  "checks": {
+    "round 1: no token account paid twice": true,
+    "round 1: every payout = roundPot x balance / roundSupply": true,
+    "round 1: paid in total <= its pot": true,
+    "round 1: dust holder skipped": true,
+    "round 1: 0-sol wallet skipped": true,
+    "round 1: keeper wallet never paid": true,
+    "round 1: b and the trader paid": true,
+    "round 2: no token account paid twice": true,
+    "round 2: every payout = roundPot x balance / roundSupply": true,
+    "round 2: paid in total <= its pot": true,
+    "round 2: dust holder skipped": true,
+    "round 2: 0-sol wallet skipped": true,
+    "round 2: keeper wallet never paid": true,
+    "round 2: b and the trader paid": true,
+    "round 1: holder a paid": true,
+    "round 2: the over-cap payout to a failed and was logged, the others still paid": true,
+    "round 2: resumed without its holder list, paid nothing more": true,
+    "two rounds, one startRound each, round paid matches the curve": true,
+    "0-sol wallet still holds 0 sol": true
+  }
+}

@@ -1,0 +1,29 @@
+# qed on render: the read api only. it holds no keys. the keeper runs on its own private box (keeper/deploy/).
+# it builds from the repo root, because api/ imports the shared client in client/.
+# secrets are sync: false, so render asks for them when the blueprint is applied and they never sit in git.
+services:
+  - type: web
+    name: qed-api
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm ci --prefix client && npm ci --prefix api
+    startCommand: cd api && npx tsx src/server.ts
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: RPC_URL            # helius mainnet url (needs das getTokenAccounts). never exposed.
+        sync: false
+      - key: PROGRAM_ID
+        sync: false
+      - key: ADMIN
+        sync: false
+      - key: CONFIG
+        sync: false
+      - key: CLUSTER
+        value: mainnet-beta
+      - key: ALLOWED_ORIGINS
+        value: https://qed.fun,https://www.qed.fun
+      - key: TRUST_PROXY_HOPS   # client ip = this entry from the right of x-forwarded-for; see the deploy check
+        value: "1"

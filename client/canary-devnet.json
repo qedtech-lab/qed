@@ -1,0 +1,19 @@
+{
+  "cluster": "devnet",
+  "program": "9ovbtcTsP69s3hWSX8JieT7mQH9HsxHpq9qPAzCt1LBn",
+  "admin": "Fh1afMKhr1RDZE2ASmL1cbt6zCGfgakpBZukAK8pBP55",
+  "initConfig": "5hV3SD9Fs5tJ7iRSUURRVBSiiEjSi5xSQHHjkMrTae61ogBAVZBh5gZkCXJEwy6YtmRasaMmmKSJXLeRKKp6k1zx",
+  "config": "2yCq2He1dp4uTvngHrnogiW2qFk2qew2LH51m8ggnUVp",
+  "fundTrader": "2QDPzjjhpBMxZu7XtFPP2T3xGhP4Fzg6TV5gCYnWeiCCEkQw3CEVoYfcmGpLdX1sPCVPb7jHJLcwkMWH3f4asTEj",
+  "curve": "FMnkaxrKCw8sFTbY88fASA45554mZPUCMMH9VVvwy6cT",
+  "mint": "EKeBo22cbGKhxqgtJRVMazNYmXeDfrnBeYp6rvw235Ug",
+  "launch": "4quqRvNkaKRFiM2i1pJSpby6biWoXYpC6fRhsVRTDCPZtMwRfEX3ha56sPN5L2udQ5tprcMTAide6uhyN5gtuGWn",
+  "buyDev": "ai9FD8mMp75JzyhrXBbsP8RY3MwPzaiEkwjnhSMeD3QNx86L1Kr8Sxc8hFAVaY8yPtBDEYPS4n3fKhCnR1gojuw",
+  "buyTrader": "27kMeJydGcvNNBCEX7c5LPPwGrS7YXFi7WSZrR7dVVLQqfi7FKptfe9A16HNbnETqWjLVMAbGanT4R2MrFBwY8W6",
+  "sellTrader": "4rr7L8Ejs5kfpCH5RfWPquT6jhUWJqvYfsaobChh9bswhivERmCRmRmqSUfGtKXjK2xfhV9eJnyvih1L3nvEPz7D",
+  "claimDev": "5VeFer2ZcogFKfAWybQ1XMHuoVRg6gxb4iVGVu96voVMF3hJoEohb1mmHuX8w9XbYQFaYM7uMgQ1MHAAv3xPcB2v",
+  "claimPlatform": "otj9VxWf41WMSaR6fcHzBWK6Q68MYb1va3FGpChg2WqpYh91ssnRynAQderWLb5YJs5X3mqAUCuz1J1yQCTUhgT",
+  "startRound": "5K4r8hi3vkkZyn65DzPtt5rKpJpGEGU5fAE78zGG7WuELbdFK3iZ7gSREKsLob7zyYfG9UdxUTjSLbTWZbJNdf3m",
+  "payTrader": "5p26uG8SYzMVmWjyRWh29SnoFYrrg7T6uqxcgo82Q5e19go6yNYkK5zj6yWGV8jZ4h5vA2Ka9sLkkQrnzJQ6aDSG",
+  "note": "payout round: the admin wallet is skipped as a payee (lean-svm refuses an account passed twice), the trader got 347080 lamports, its pro-rata share of the round."
+}

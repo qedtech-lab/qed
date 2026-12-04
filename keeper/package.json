@@ -1,0 +1,10 @@
+{
+  "name": "qed-keeper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": { "start": "tsx src/run.ts" },
+  "dependencies": { "tsx": "^4.19.0" },
+  "//": "web3.js, spl-token and bs58 come from ../client (npm ci there first)"
+}
