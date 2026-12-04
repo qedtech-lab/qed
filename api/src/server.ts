@@ -375,7 +375,7 @@ http.createServer(async (req, res) => {
   };
   try {
     if (req.method === "OPTIONS") {
-      const h: Record<string, string> = { "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "600" };
+      const h: Record<string, string> = { "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type, solana-client", "access-control-max-age": "600" };
       if (origin && (ORIGINS.includes("*") || ORIGINS.includes(origin))) h["access-control-allow-origin"] = ORIGINS.includes("*") ? "*" : origin;
       res.writeHead(204, h); return res.end();
     }
