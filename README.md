@@ -73,13 +73,19 @@ sha256sum build/qed.so
 cd svm-runner && QED_ONLY=1 cargo run --release                    # litesvm tests: trades, payouts, 28 refusals
 ```
 
-the current build is 13,024 bytes, sha256 `47a5afe02f32d6f164313bd96151a041d9a9abe287cd96643e6d11b08fe0fcb4`. compare it with the deployed program:
+the current build is 13,024 bytes, sha256 `47a5afe02f32d6f164313bd96151a041d9a9abe287cd96643e6d11b08fe0fcb4`. on mainnet:
+
+| what | address |
+|---|---|
+| program | [`qedkP1VznN9NKfvbEeVo6m1K4TRCEz3LoBNTZQ3p51m`](https://solscan.io/account/qedkP1VznN9NKfvbEeVo6m1K4TRCEz3LoBNTZQ3p51m) |
+| config | [`9G75yR9bSwzKcLo6yBRgzizHrNhNzfAXT4ecn9SUAsE2`](https://solscan.io/account/9G75yR9bSwzKcLo6yBRgzizHrNhNzfAXT4ecn9SUAsE2) |
+| admin, upgrade authority, platform fee wallet | [`5DR4s4rooSA78s9nwhWNkudGoemwDk5NpMj9aQS2njVt`](https://solscan.io/account/5DR4s4rooSA78s9nwhWNkudGoemwDk5NpMj9aQS2njVt) |
 
 ```sh
-solana program dump <program id> deployed.so && sha256sum deployed.so
+solana program dump qedkP1VznN9NKfvbEeVo6m1K4TRCEz3LoBNTZQ3p51m deployed.so && sha256sum deployed.so
 ```
 
-the program id, config and every other address are on [qed.fun/docs](https://qed.fun/docs).
+every other address is on [qed.fun/docs](https://qed.fun/docs).
 
 ## run the rest
 
