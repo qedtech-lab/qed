@@ -1,4 +1,4 @@
-<p align="center"><img src="web/public/mark.svg" width="72" alt="qed"></p>
+<p align="center"><img src=".github/qed.png" width="96" alt="qed"></p>
 
 <h1 align="center">qed</h1>
 

@@ -160,9 +160,9 @@
     var AMT = 100e9
     function fmt(l) { return (l / 1e9).toLocaleString('en-US', { maximumFractionDigits: 2 }) }
     function roll(id, to) {
-      var el = $(id), from = shown[id] == null ? to : shown[id], t0 = performance.now(); shown[id] = to
+      var el = $(id), from = shown[id] == null ? 0 : shown[id], dur = shown[id] == null ? 1600 : 500, t0 = performance.now(); shown[id] = to
       if (document.documentElement.classList.contains('rm')) { el.textContent = fmt(to); return }
-      ;(function f(t) { var k = Math.min(1, (t - t0) / 500), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(f) })(t0)
+      ;(function f(t) { var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(f) })(t0)
     }
     function draw() {
       var dev = Math.floor(AMT * fee * 10 / 10000), devPart = Math.floor(dev * (100 - hold) * 100 / 10000), toHold = dev - devPart, plat = Math.floor(AMT * 100 / 10000)
@@ -177,7 +177,8 @@
     seg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; user = true; hold = +b.dataset.h; draw() })
     draw()
     var presets = [[50, 100], [10, 100], [25, 0], [40, 50], [30, 50]], i = 0
-    if (!document.documentElement.classList.contains('rm')) setInterval(function () { if (user || document.hidden) return; var p = presets[i++ % presets.length]; fee = p[0]; hold = p[1]; draw() }, 2600)
+    function next() { if (user || document.hidden) return; var p = presets[i++ % presets.length]; fee = p[0]; hold = p[1]; draw() }
+    if (!document.documentElement.classList.contains('rm')) { setTimeout(function () { next(); setInterval(next, 2600) }, 1500) }
   })()
 </script>
 <div id="root"></div>
