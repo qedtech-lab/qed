@@ -99,6 +99,28 @@ function CoinRows({ coins, limit }) {
   )
 }
 
+// the coin gallery: every coin is a card led by its image. a coin with no image (made by a script, never by the site,
+// which requires one) does not render: no stand-in tiles.
+function CoinGrid({ coins, limit }) {
+  const all = coins.filter((c) => c.image)
+  const list = limit ? all.slice(0, limit) : all
+  if (!list.length) return null
+  return (
+    <div className="cgal">
+      {list.map((c) => (
+        <A key={c.curve} to={`/coin/${c.curve}`} className="ccard glass">
+          <div className="ccimg"><img src={c.image} alt="" loading="lazy" onError={(e) => { e.currentTarget.closest('.ccard').style.display = 'none' }} /></div>
+          <div className="ccbody">
+            <div className="ccname"><b>{c.name}</b><i>${c.symbol}</i></div>
+            <div className="ccmc"><span>market cap</span><b className="num">{sol(mcapLamports(c), 1)} sol</b></div>
+            <div className="cctags"><span>{pct(c.devBps)} fee</span><span>{dest(c.devBps, c.devShareBps)}</span><span className="mu">{ago(c.createdAt)}</span></div>
+          </div>
+        </A>
+      ))}
+    </div>
+  )
+}
+
 function useCoins() {
   const [coins, set] = useState(null)
   useEffect(() => { let on = true; const f = () => get('/coins').then((d) => on && set(d.coins ?? d)).catch(() => on && set((x) => x ?? [])); f(); const t = setInterval(f, 15000); return () => { on = false; clearInterval(t) } }, [])
@@ -134,11 +156,9 @@ function Landing() {
         <div className="dots" aria-hidden="true" />
         <PlatformCoin />
         <div className="sech"><h2>live coins{CLUSTER !== 'mainnet' && <span className="net">test network</span>}</h2><A className="more" to="/coins">all coins →</A></div>
-        <div className="glass board">
-        {coins === null ? <div className="rows ghostrows" aria-busy="true">{Array.from({ length: 5 }, (_, i) => <div key={i} className="rw sk" />)}</div>
-          : coins.length ? <CoinRows coins={coins} limit={8} />
+        {coins === null ? <div className="cgal" aria-busy="true">{Array.from({ length: 4 }, (_, i) => <div key={i} className="ccard glass sk" />)}</div>
+          : coins.some((c) => c.image) ? <CoinGrid coins={coins} limit={8} />
           : <div className="empty"><p>no coins yet. the first one could be yours.</p><A className="btn" to="/launch">launch a coin</A></div>}
-        </div>
       </section>
       <section className="sec how">
         <Island kind="pixels" className="howbg" />
@@ -211,4 +231,4 @@ export default function App() {
   )
 }
 
-export { CoinRows, useCoins }
+export { CoinGrid, CoinRows, useCoins }

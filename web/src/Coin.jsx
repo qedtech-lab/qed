@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useWallet } from '@solana/wallet-adapter-react'
 import { get, sol, tokens, pct, dest, short, ago, mcapLamports, priceLamports, q, programId, PublicKey, sendTx, conn } from './chain.js'
 import { solscan } from './config.js'
-import { A, CoinRows, useCoins } from './App.jsx'
+import { A, CoinGrid, useCoins } from './App.jsx'
 import { ConnectButton } from './wallet.jsx'
 import { PlatformCoin } from './PlatformCoin.jsx'
 
@@ -32,9 +32,9 @@ export function Coins() {
       <div className="sech"><h1 className="ph">coins</h1><A className="btn" to="/launch">launch a coin</A></div>
       <PlatformCoin />
       <input className="search" placeholder="search by name or ticker" value={f} onChange={(e) => setF(e.target.value)} aria-label="search coins" />
-      {list === null ? <div className="rows ghostrows" aria-busy="true">{Array.from({ length: 6 }, (_, i) => <div key={i} className="rw sk" />)}</div>
-        : list.length ? <div className="cwrap"><div className="glass board"><CoinRows coins={list} /></div><LaunchCard /></div>
-        : <div className="empty"><p>{coins.length ? 'no coin matches that.' : 'no coins yet. the first one could be yours.'}</p></div>}
+      {list === null ? <div className="cgal" aria-busy="true">{Array.from({ length: 8 }, (_, i) => <div key={i} className="ccard glass sk" />)}</div>
+        : list.some((c) => c.image) ? <CoinGrid coins={list} />
+        : <div className="empty"><p>{coins.some((c) => c.image) ? 'no coin matches that.' : 'no coins yet. the first one could be yours.'}</p><A className="btn" to="/launch">launch a coin</A></div>}
     </main>
   )
 }
