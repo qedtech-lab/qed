@@ -1,4 +1,5 @@
 import { Connection, PublicKey, Transaction, Keypair } from '@solana/web3.js'
+import { useEffect, useState } from 'react'
 import { API, PROGRAM_ID, CONFIG } from './config.js'
 import * as q from '@qed'
 
@@ -67,3 +68,27 @@ export async function sendTx(wallet, ixs, extraSigners = []) {
 }
 
 export { PublicKey, Keypair }
+
+/** sol in usd from jupiter, shared by every component, refreshed every minute */
+let solUsdCache = null, solUsdAt = 0, solUsdReq = null
+async function fetchSolUsd() {
+  if (solUsdCache && Date.now() - solUsdAt < 60_000) return solUsdCache
+  solUsdReq ??= fetch('https://lite-api.jup.ag/price/v3?ids=So11111111111111111111111111111111111111112')
+    .then((r) => r.json()).then((j) => { const v = Number(j?.So11111111111111111111111111111111111111112?.usdPrice); if (v > 0) { solUsdCache = v; solUsdAt = Date.now() } return solUsdCache })
+    .catch(() => solUsdCache).finally(() => { solUsdReq = null })
+  return solUsdReq
+}
+export function useSolUsd() {
+  const [v, setV] = useState(solUsdCache)
+  useEffect(() => { let on = true; const tick = () => fetchSolUsd().then((x) => on && x && setV(x)); tick(); const t = setInterval(tick, 60_000); return () => { on = false; clearInterval(t) } }, [])
+  return v
+}
+/** lamports to a short usd string: $9.9k, $1.2m, $512 */
+export const usdOf = (lamports, solUsd) => {
+  if (!solUsd) return '…'
+  const v = (Number(lamports) / LAMPORTS) * solUsd
+  if (v >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'b'
+  if (v >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'm'
+  if (v >= 1e3) return '$' + (v / 1e3).toFixed(1) + 'k'
+  return '$' + v.toFixed(v < 10 ? 2 : 0)
+}

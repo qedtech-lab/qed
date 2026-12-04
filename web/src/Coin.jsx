@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useWallet } from '@solana/wallet-adapter-react'
-import { get, sol, tokens, pct, dest, short, ago, mcapLamports, priceLamports, q, programId, PublicKey, sendTx, conn } from './chain.js'
+import { get, sol, tokens, pct, dest, short, ago, mcapLamports, priceLamports, useSolUsd, usdOf, q, programId, PublicKey, sendTx, conn } from './chain.js'
 import { solscan } from './config.js'
 import { A, CoinGrid, useCoins } from './App.jsx'
 import { ConnectButton } from './wallet.jsx'
@@ -109,6 +109,7 @@ function FeeCard({ c }) {
 const OPS = { create: 'launched', buy: 'buy', sell: 'sell', claimDev: 'dev claimed', claimPlatform: 'platform claimed', payHolder: 'holder paid', startRound: 'payout round' }
 
 export function CoinPage({ curve }) {
+  const solUsd = useSolUsd()
   const [c, setC] = useState(null)
   const [hs, setHs] = useState(null)
   const [err, setErr] = useState(false)
@@ -131,7 +132,7 @@ export function CoinPage({ curve }) {
         <div className="ckv">
           <div className="kv">
             <div><small>price, 1m tokens</small><b className="num">{sol(priceLamports(c) * 1e6, 4)} <i>sol</i></b></div>
-            <div><small>market cap</small><b className="num">{sol(mcapLamports(c), 1)} <i>sol</i></b></div>
+            <div><small>market cap</small><b className="num">{usdOf(mcapLamports(c), solUsd)}</b></div>
             <div><small>fee</small><b className="num">{pct(c.devBps)}</b><em>{dest(c.devBps, c.devShareBps)}</em></div>
             <div><small>waiting for holders</small><b className="num">{sol(c.accHold, 4)} <i>sol</i></b></div>
             <div><small>paid to holders</small><b className="num">{sol(paidHolders, 4)} <i>sol</i></b></div>

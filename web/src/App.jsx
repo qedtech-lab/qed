@@ -1,6 +1,6 @@
 import { useEffect, useState, lazy, Suspense } from 'react'
 import { createPortal } from 'react-dom'
-import { get, sol, pct, dest, short, ago, mcapLamports } from './chain.js'
+import { get, sol, pct, dest, short, ago, mcapLamports, useSolUsd, usdOf } from './chain.js'
 import { X_URL, CA, REPO, CLUSTER, solscan } from './config.js'
 import { PlatformCoin, QedPage } from './PlatformCoin.jsx'
 import { Island } from './Island.jsx'
@@ -82,6 +82,7 @@ function HeroIslands({ stats }) {
 }
 
 function CoinRows({ coins, limit }) {
+  const solUsd = useSolUsd()
   const list = limit ? coins.slice(0, limit) : coins
   return (
     <div className="rows">
@@ -91,7 +92,7 @@ function CoinRows({ coins, limit }) {
           <span className="cn">{c.image ? <img src={c.image} alt="" width="36" height="36" loading="lazy" /> : null}<b>{c.name}</b><i>${c.symbol}</i></span>
           <span className="num">{pct(c.devBps)}</span>
           <span className="mu">{dest(c.devBps, c.devShareBps)}</span>
-          <span className="r num">{sol(mcapLamports(c), 1)} sol</span>
+          <span className="r num">{usdOf(mcapLamports(c), solUsd)}</span>
           <span className="r mu hide-s">{ago(c.createdAt)}</span>
         </A>
       ))}
@@ -102,6 +103,7 @@ function CoinRows({ coins, limit }) {
 // the coin gallery: every coin is a card led by its image. a coin with no image (made by a script, never by the site,
 // which requires one) does not render: no stand-in tiles.
 function CoinGrid({ coins, limit }) {
+  const solUsd = useSolUsd()
   const all = coins.filter((c) => c.image)
   const list = limit ? all.slice(0, limit) : all
   if (!list.length) return null
@@ -112,7 +114,7 @@ function CoinGrid({ coins, limit }) {
           <div className="ccimg"><img src={c.image} alt="" loading="lazy" onError={(e) => { e.currentTarget.closest('.ccard').style.display = 'none' }} /></div>
           <div className="ccbody">
             <div className="ccname"><b>{c.name}</b><i>${c.symbol}</i></div>
-            <div className="ccmc"><span>market cap</span><b className="num">{sol(mcapLamports(c), 1)} sol</b></div>
+            <div className="ccmc"><span>market cap</span><b className="num">{usdOf(mcapLamports(c), solUsd)}</b></div>
             <div className="cctags"><span>{pct(c.devBps)} fee</span><span>{dest(c.devBps, c.devShareBps)}</span><span className="mu">{ago(c.createdAt)}</span></div>
           </div>
         </A>
