@@ -4,7 +4,7 @@
 
 <p align="center">launch a coin. pay your holders.<br>the solana launchpad you can read, with its rules proven in lean.</p>
 
-<p align="center"><a href="https://qed.fun">qed.fun</a> · <a href="https://qed.fun/docs">docs</a></p>
+<p align="center"><a href="https://qed.fun">qed.fun</a> · <a href="https://qed.fun/docs">docs</a> · <a href="https://x.com/qeddotfun"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/x-white.svg"><img src=".github/x-black.svg" width="13" alt="x"></picture> qeddotfun</a></p>
 
 ---
 

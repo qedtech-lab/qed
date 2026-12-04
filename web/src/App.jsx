@@ -197,7 +197,7 @@ export default function App() {
   else if (path === '/docs') page = <Docs />
   else page = <main className="page"><h1 className="ph">nothing here.</h1><p className="mu"><A className="u" to="/">back to qed</A></p></main>
   useEffect(() => {
-    const t = { '/': 'qed | launch a coin, pay your holders', '/coins': 'coins | qed', '/launch': 'launch a coin | qed', '/docs': 'docs | qed' }
+    const t = { '/': 'qed | the first open-source solana launchpad, written in lean', '/coins': 'coins | qed', '/launch': 'launch a coin | qed', '/docs': 'docs | qed' }
     document.title = t[path] ?? 'qed'
   }, [path])
   return (

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>qed | launch a coin, pay your holders</title>
-<meta name="description" content="an open-source launchpad written in lean. pick a fee from 0 to 5% and send it to your holders, to you, or both." />
+<title>qed | the first open-source solana launchpad, written in lean</title>
+<meta name="description" content="the first open-source solana launchpad written in lean. every fee rule is a proof, checked on every build. launch a coin and pay your holders 0 to 5%." />
 <meta property="og:title" content="qed" />
-<meta property="og:description" content="launch a coin. pay your holders. open source, written in lean." />
+<meta property="og:description" content="the first open-source solana launchpad, written in lean. every fee rule is proven." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="og:image" content="https://qed.fun/og.png" />
 <meta property="og:image:width" content="1200" />
@@ -55,9 +55,9 @@
   .nav a:hover{color:var(--tx)}
   .copy{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:end;gap:clamp(24px,4vw,80px);padding:clamp(20px,4vh,56px) 0 clamp(26px,4vh,44px)}
   .lead{padding-bottom:8px}
-  .copy h1{font-weight:600;font-size:clamp(50px,6.4vw,124px);line-height:.93;letter-spacing:-.055em}
+  .copy h1{font-weight:600;font-size:clamp(40px,5.3vw,102px);line-height:.93;letter-spacing:-.055em}
   .copy h1 span{display:block;color:var(--tx);animation:rise 1s cubic-bezier(.2,.7,.1,1) both}
-  .copy h1 span+span{animation-delay:.12s;color:var(--ice)}
+  .copy h1 span+span{animation-delay:.1s}.copy h1 .hi{animation-delay:.2s;color:var(--ice)}
   .copy p{font-size:clamp(17px,1.25vw,22px);line-height:1.5;color:var(--mu);max-width:34em;animation:rise 1s .24s cubic-bezier(.2,.7,.1,1) both}
   .copy .row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;animation:rise 1s .34s cubic-bezier(.2,.7,.1,1) both}
   @keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(6px)}}
@@ -66,12 +66,23 @@
   .btn.ghost{background:rgba(238,243,255,.05);color:var(--tx);box-shadow:inset 0 0 0 1px rgba(238,243,255,.22)}
   .btn:hover{background:#fff}.btn.ghost:hover{background:rgba(238,243,255,.1)}
   /* the dry run: a launch's fee, tried live, wallet-less */
-  .run{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.7fr);border-radius:18px;background:var(--glass);
+  .run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border-radius:18px;background:var(--glass);
     box-shadow:inset 0 0 0 1px var(--edge),0 40px 100px -30px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
     animation:rise 1.1s .2s cubic-bezier(.2,.7,.1,1) both;overflow:hidden}
-  .rc{padding:clamp(20px,2.4vw,44px);border-right:1px solid var(--rule);display:grid;gap:22px;align-content:center}
+  .rcode{border-right:1px solid var(--rule);display:grid;grid-template-rows:auto 1fr auto;min-width:0}
+  .rch{display:flex;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--rule);font:400 12px/1 'Martian Mono',ui-monospace,monospace;color:var(--dim)}
+  .rch .ok{color:var(--ice)}
+  .rcode pre{margin:0;padding:20px 22px;overflow-x:auto;font:400 clamp(11px,.86vw,16px)/1.8 'Martian Mono',ui-monospace,monospace;color:var(--mu);align-self:center}
+  .rcode .l{display:block;white-space:pre;animation:ty .45s calc(.2s + var(--i) * .11s) steps(24) both}
+  .rcode .cm{color:var(--dim)}.rcode .kw{color:var(--tx)}
+  @keyframes ty{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .rcap{padding:0 22px 22px;font-size:15px;line-height:1.5;color:var(--mu)}
+  .rplay{display:grid;align-content:center;min-width:0}
+  .rc{padding:clamp(20px,2.2vw,36px) clamp(20px,2.2vw,36px) 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px clamp(20px,2.4vw,40px);align-items:end}
+  .rc .rk{grid-row:span 2;display:grid;gap:6px}
+  .rc input,.rc .rseg{grid-column:2}
   .rk{display:flex;justify-content:space-between;align-items:baseline;font:400 13px 'Martian Mono',ui-monospace,monospace;color:var(--mu)}
-  .rfee{font:600 clamp(56px,6.4vw,128px)/.9 'Host Grotesk','hg-fb',Arial;letter-spacing:-.06em;color:var(--tx);font-variant-numeric:tabular-nums}
+  .rfee{font:600 clamp(52px,5vw,96px)/.9 'Host Grotesk','hg-fb',Arial;letter-spacing:-.06em;color:var(--tx);font-variant-numeric:tabular-nums}
   .rfee i{font-style:normal;font-size:.42em;color:var(--ice);margin-left:2px}
   .run input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
   .run input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ice) var(--p),rgba(207,224,255,.14) var(--p))}
@@ -83,11 +94,11 @@
   .rseg button{height:44px;border:0;border-radius:9px;background:transparent;color:var(--mu);font:500 15px 'Host Grotesk','hg-fb',Arial;cursor:pointer;transition:background .25s,color .25s}
   .rseg button.on{background:var(--tx);color:var(--bg)}
   .rseg button:disabled{opacity:.4;cursor:default}
-  .rr{padding:clamp(20px,2.4vw,44px);display:grid;gap:clamp(16px,1.8vw,28px);align-content:center}
+  .rr{padding:clamp(20px,2.2vw,36px);display:grid;gap:clamp(16px,1.8vw,28px);align-content:center}
   .rq{font:400 13px 'Martian Mono',ui-monospace,monospace;color:var(--mu)}
   .rts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,36px)}
   .rt small{display:block;font-size:16px;color:var(--mu);margin-bottom:10px}
-  .rt b{display:block;font:600 clamp(32px,4.8vw,100px)/.95 'Host Grotesk','hg-fb',Arial;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rt b{display:block;font:600 clamp(30px,3.4vw,68px)/.95 'Host Grotesk','hg-fb',Arial;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
   .rt b i{font-style:normal;font-size:.34em;letter-spacing:0;color:var(--mu);font-weight:400}
   .rt.hold b{color:var(--ice)}
   .rbar{display:flex;gap:4px;height:8px}
@@ -105,7 +116,8 @@
     .copy{padding:18px 0 26px}
     #hero .calm{background:linear-gradient(180deg,var(--bg) 0,rgba(5,7,11,.85) 46%,rgba(5,7,11,.55) 70%,var(--bg) 100%)}
     .copy{grid-template-columns:minmax(0,1fr);gap:22px}
-    .run{grid-template-columns:minmax(0,1fr)}.rc{border-right:0;border-bottom:1px solid var(--rule)}
+    .run{grid-template-columns:minmax(0,1fr)}.rcode{border-right:0;border-bottom:1px solid var(--rule)}.rcode pre{font-size:10.5px;padding:16px}.rcap{padding:0 16px 18px}.rch{padding:14px 16px}
+    .rc{grid-template-columns:minmax(0,1fr)}.rc .rk{grid-row:auto;display:flex;justify-content:space-between;align-items:baseline}.rc input,.rc .rseg{grid-column:auto}
     .rt small{font-size:13px}
     .strip{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:26px}
   }
@@ -123,13 +135,19 @@
       <span id="navx"></span>
     </nav>
     <div class="copy">
-      <h1><span>launch a coin.</span><span>pay your holders.</span></h1>
+      <h1><span>the first open-source</span><span>solana launchpad,</span><span class="hi">written in lean.</span></h1>
       <div class="lead">
-        <p>pick a fee from 0 to 5% and send it to your holders, to you, or both. every rule is open source and proven in lean.</p>
-        <div class="row"><a class="btn" href="/launch">launch a coin</a><a class="btn ghost" href="/coins">see the coins</a></div>
+        <p>every fee rule is a proof that lean checks on every build. launch a coin, pick a fee from 0 to 5%, and send it to your holders, to you, or both.</p>
+        <div class="row"><a class="btn" href="/launch">launch a coin</a><a class="btn ghost" href="/docs#proofs">read the proofs</a></div>
       </div>
     </div>
-    <section class="run" aria-label="try a fee">
+    <section class="run" aria-label="the 5% rule, in lean, and the fee it caps">
+      <div class="rcode">
+        <div class="rch"><span>Qed/Launchpad.lean</span><span class="ok">✓ proven</span></div>
+        <pre><code><span class="l cm" style="--i:0">/-- the dev fee is never more than</span><span class="l cm" style="--i:1">    5% of the amount. -/</span><span class="l kw" style="--i:2">theorem dev_fee_le_five (amt devBps : Nat)</span><span class="l " style="--i:3">    (h : devBps ≤ maxDevBps) :</span><span class="l " style="--i:4">    devFee amt devBps * 20 ≤ amt := by</span><span class="l " style="--i:5">  unfold devFee maxDevBps at *</span><span class="l " style="--i:6">  have : amt * devBps ≤ amt * 500 :=</span><span class="l " style="--i:7">    Nat.mul_le_mul_left amt h</span><span class="l " style="--i:8">  have hd : (amt * devBps) / 10000 * 10000</span><span class="l " style="--i:9">      ≤ amt * devBps := Nat.div_mul_le_self _ _</span><span class="l " style="--i:10">  omega</span></code></pre>
+        <p class="rcap">the fee slider stops at 5% because of this proof. it is one of <!--COUNT--> rules lean checks every time qed is built.</p>
+      </div>
+      <div class="rplay">
       <div class="rc">
         <div class="rk"><span>your fee</span><output id="r-fee" class="rfee">3.0<i>%</i></output></div>
         <input id="r-range" type="range" min="0" max="50" step="5" value="30" aria-label="your fee, 0 to 5%" style="--p:60%" />
@@ -144,6 +162,7 @@
         </div>
         <div class="rbar" aria-hidden="true"><span id="r-bh" class="hold"></span><span id="r-bd"></span><span id="r-bp" class="plat"></span></div>
         <p class="rn">holders are paid every hour, split by how much each wallet holds.</p>
+      </div>
       </div>
     </section>
     <div class="strip" id="strip" hidden>
