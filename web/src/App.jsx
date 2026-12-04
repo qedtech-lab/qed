@@ -2,7 +2,7 @@ import { useEffect, useState, lazy, Suspense } from 'react'
 import { createPortal } from 'react-dom'
 import { get, sol, pct, dest, short, ago, mcapLamports } from './chain.js'
 import { X_URL, CA, REPO, CLUSTER, solscan } from './config.js'
-import { PlatformCoin } from './PlatformCoin.jsx'
+import { PlatformCoin, QedPage } from './PlatformCoin.jsx'
 import { Island } from './Island.jsx'
 import proofs from './proofs.json'
 import { Coins, CoinPage } from './Coin.jsx'
@@ -38,7 +38,7 @@ function NavExtras() {
   return (
     <>
       {CA && <button className="ca" onClick={() => { navigator.clipboard.writeText(CA); setCopied(true); setTimeout(() => setCopied(false), 1400) }}>
-        {copied ? 'copied' : <>ca {short(CA)}</>}</button>}
+        {copied ? 'copied' : <>ca<span className="cas"> {short(CA)}</span></>}</button>}
       {X_URL && <a className="xl" href={X_URL} target="_blank" rel="noreferrer" aria-label="qed on x"><XLogo /></a>}
     </>
   )
@@ -48,7 +48,7 @@ function SubNav() {
   return (
     <div className="subnav"><nav className="nav">
       <A className="brand" to="/"><img src="/mark.svg" alt="" width="26" height="26" />qed</A>
-      <A to="/coins">coins</A><A className="hide-s" to="/docs">docs</A><A to="/launch">launch</A>
+      <A className="hide-s" to="/coins">coins</A><A className="hide-s" to="/docs">docs</A><A to="/launch">launch</A>
       <NavExtras /><ConnectButton className="btn ghost sm" />
     </nav></div>
   )
@@ -217,9 +217,10 @@ export default function App() {
   else if (path.startsWith('/coin/')) page = <CoinPage curve={path.slice(6)} />
   else if (path === '/launch') page = <Launch />
   else if (path === '/docs') page = <Docs />
+  else if (path === '/qed') page = <QedPage />
   else page = <main className="page"><h1 className="ph">nothing here.</h1><p className="mu"><A className="u" to="/">back to qed</A></p></main>
   useEffect(() => {
-    const t = { '/': 'qed | the first open-source solana launchpad, written in lean', '/coins': 'coins | qed', '/launch': 'launch a coin | qed', '/docs': 'docs | qed' }
+    const t = { '/': 'qed | the first open-source solana launchpad, written in lean', '/coins': 'coins | qed', '/launch': 'launch a coin | qed', '/docs': 'docs | qed', '/qed': '$QED | qed' }
     document.title = t[path] ?? 'qed'
   }, [path])
   return (
