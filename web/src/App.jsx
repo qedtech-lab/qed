@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { get, sol, pct, dest, short, ago, mcapLamports, useSolUsd, usdOf } from './chain.js'
 import { X_URL, CA, REPO, CLUSTER, solscan } from './config.js'
 import { PlatformCoin, QedPage } from './PlatformCoin.jsx'
+import { Flywheel } from './Flywheel.jsx'
 import { Island } from './Island.jsx'
 import proofs from './proofs.json'
 import { Coins, CoinPage } from './Coin.jsx'
@@ -48,7 +49,7 @@ function SubNav() {
   return (
     <div className="subnav"><nav className="nav">
       <A className="brand" to="/"><img src="/mark.svg" alt="" width="26" height="26" />qed</A>
-      <A className="hide-s" to="/coins">coins</A><A className="hide-s" to="/docs">docs</A><A to="/launch">launch</A>
+      <A className="hide-s" to="/coins">coins</A><A className="hide-s" to="/flywheel">flywheel</A><A className="hide-s" to="/docs">docs</A><A to="/launch">launch</A>
       <NavExtras /><ConnectButton className="btn ghost sm" />
     </nav></div>
   )
@@ -203,7 +204,7 @@ function Footer() {
   return (
     <footer className="foot"><div className="fin">
       <A className="brand" to="/"><img src="/mark.svg" alt="" width="22" height="22" />qed</A>
-      <nav><A to="/coins">coins</A><A to="/launch">launch</A><A to="/docs">docs</A>{REPO && <a href={REPO} target="_blank" rel="noreferrer">source code</a>}{X_URL && <a className="xh" href={X_URL} target="_blank" rel="noreferrer" aria-label="qed on x"><XLogo s={14} />{X_URL.split('/').pop()}</a>}</nav>
+      <nav><A to="/coins">coins</A><A to="/launch">launch</A><A to="/flywheel">flywheel</A><A to="/docs">docs</A>{REPO && <a href={REPO} target="_blank" rel="noreferrer">source code</a>}{X_URL && <a className="xh" href={X_URL} target="_blank" rel="noreferrer" aria-label="qed on x"><XLogo s={14} />{X_URL.split('/').pop()}</a>}</nav>
       <p className="mu">qed is open source and written in lean. the rules on this site are checked on every build.</p>
     </div></footer>
   )
@@ -220,9 +221,10 @@ export default function App() {
   else if (path === '/launch') page = <Launch />
   else if (path === '/docs') page = <Docs />
   else if (path === '/qed') page = <QedPage />
+  else if (path === '/flywheel') page = <Flywheel />
   else page = <main className="page"><h1 className="ph">nothing here.</h1><p className="mu"><A className="u" to="/">back to qed</A></p></main>
   useEffect(() => {
-    const t = { '/': 'qed | the first open-source solana launchpad, written in lean', '/coins': 'coins | qed', '/launch': 'launch a coin | qed', '/docs': 'docs | qed', '/qed': '$QED | qed' }
+    const t = { '/': 'qed | the first open-source solana launchpad, written in lean', '/coins': 'coins | qed', '/launch': 'launch a coin | qed', '/docs': 'docs | qed', '/qed': '$QED | qed', '/flywheel': 'the flywheel | qed' }
     document.title = t[path] ?? 'qed'
   }, [path])
   return (

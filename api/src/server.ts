@@ -324,6 +324,69 @@ async function coinDetail(curve: string) {
   });
 }
 
+
+// ---- flywheel: $QED buybacks + burns by the dev wallets ----
+// burned = original supply minus the live supply (every real burn counts, nothing to fake).
+// the log lists buys and burns found in the dev wallets' own transactions.
+const QED_MINT = process.env.QED_MINT || "6yWWbXRuAQn1ctw6SrSqcQAM4VJfNukbr1EPL7ZBMAHg";
+const QED_START = BigInt(process.env.QED_START_SUPPLY || "1000000000");
+const FLY = (process.env.FLYWHEEL_WALLETS || "").split(",").map((s) => s.trim()).filter(isPk);
+const WSOL = "So11111111111111111111111111111111111111112";
+type FlyAct = { sig: string; time: number | null; wallet: string; kind: "buy" | "burn"; qed: string; sol: string };
+const flyTx = new Map<string, FlyAct[]>(); // parsed once per signature, never changes
+
+async function flyParse(sig: string, wallet: string, decimals: number): Promise<FlyAct[]> {
+  const key = sig + wallet;
+  if (flyTx.has(key)) return flyTx.get(key)!;
+  const tx: any = await rpcRaw("getTransaction", [sig, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0, commitment: "confirmed" }]);
+  const out: FlyAct[] = [];
+  if (tx && !tx.meta?.err) {
+    const time = tx.blockTime ?? null;
+    const ixs: any[] = [...(tx.transaction?.message?.instructions || []), ...((tx.meta?.innerInstructions || []).flatMap((i: any) => i.instructions))];
+    let burned = 0n;
+    for (const ix of ixs) {
+      const t = ix?.parsed?.type, info = ix?.parsed?.info;
+      if ((t === "burn" || t === "burnChecked") && info?.mint === QED_MINT)
+        burned += BigInt(info.amount ?? info.tokenAmount?.amount ?? "0");
+    }
+    if (burned > 0n) out.push({ sig, time, wallet, kind: "burn", qed: String(burned), sol: "0" });
+    const bal = (arr: any[], mint: string) => (arr || []).filter((b) => b.mint === mint && b.owner === wallet)
+      .reduce((s, b) => s + BigInt(b.uiTokenAmount?.amount || "0"), 0n);
+    const dQed = bal(tx.meta.postTokenBalances, QED_MINT) - bal(tx.meta.preTokenBalances, QED_MINT) + burned;
+    const keys: any[] = tx.transaction?.message?.accountKeys || [];
+    const wi = keys.findIndex((k) => (k.pubkey ?? k) === wallet);
+    const dLam = wi >= 0 ? BigInt(tx.meta.postBalances[wi]) - BigInt(tx.meta.preBalances[wi]) : 0n;
+    const dWsol = bal(tx.meta.postTokenBalances, WSOL) - bal(tx.meta.preTokenBalances, WSOL);
+    const spent = -(dLam + dWsol);
+    if (dQed > 0n && spent > 0n) out.push({ sig, time, wallet, kind: "buy", qed: String(dQed), sol: String(spent) });
+  }
+  flyTx.set(key, out);
+  return out;
+}
+
+const flywheel = () => memo("flywheel", 30_000, async () => {
+  const sup: any = await rpcRaw("getTokenSupply", [QED_MINT, { commitment: "confirmed" }]);
+  const decimals = Number(sup.value.decimals);
+  const start = QED_START * 10n ** BigInt(decimals);
+  const supply = BigInt(sup.value.amount);
+  const burned = start > supply ? start - supply : 0n;
+  const acts: FlyAct[] = [];
+  for (const w of FLY) {
+    const sigs: any[] = await rpcRaw("getSignaturesForAddress", [w, { limit: 1000, commitment: "confirmed" }]);
+    const ok = sigs.filter((s) => !s.err).map((s) => s.signature as string);
+    const per = await pool(ok, 4, (sig) => flyParse(sig, w, decimals));
+    acts.push(...per.flat());
+  }
+  acts.sort((a, b) => (b.time ?? 0) - (a.time ?? 0));
+  const solSpent = acts.filter((a) => a.kind === "buy").reduce((s, a) => s + BigInt(a.sol), 0n);
+  const qedBought = acts.filter((a) => a.kind === "buy").reduce((s, a) => s + BigInt(a.qed), 0n);
+  return { mint: QED_MINT, decimals, startSupply: String(start), supply: String(supply), burned: String(burned),
+    burnedBps: start > 0n ? String((burned * 10000n) / start) : "0", wallets: FLY,
+    solSpent: String(solSpent), qedBought: String(qedBought),
+    buys: acts.filter((a) => a.kind === "buy").length, burns: acts.filter((a) => a.kind === "burn").length,
+    log: acts.slice(0, 300) };
+});
+
 // ---- rpc proxy ----
 const ALLOWED = new Set(["getLatestBlockhash", "sendTransaction", "simulateTransaction", "getSignatureStatuses", "getAccountInfo",
   "getMultipleAccounts", "getBalance", "getTokenAccountBalance", "getMinimumBalanceForRentExemption", "getFeeForMessage", "getBlockHeight"]);
@@ -395,6 +458,7 @@ http.createServer(async (req, res) => {
     if (path === "/health") return send(200, { ok: true, cluster: CLUSTER, program: PROGRAM_ID });
     if (path === "/coins") return send(200, await coinList());
     if (path === "/stats") return send(200, await stats());
+    if (path === "/flywheel") return send(200, await flywheel());
     if (path === "/payouts") {
       const all = await payouts();
       const qs = new URLSearchParams((req.url || "").split("?")[1] || "");
