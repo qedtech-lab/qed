@@ -6,7 +6,7 @@ export const CONFIG = import.meta.env.VITE_CONFIG ?? '2yCq2He1dp4uTvngHrnogiW2qF
 export const ADMIN = import.meta.env.VITE_ADMIN ?? 'Fh1afMKhr1RDZE2ASmL1cbt6zCGfgakpBZukAK8pBP55'
 export const REPO = import.meta.env.VITE_REPO ?? 'https://github.com/qedtech-lab/qed'   // the public repo
 export const X_URL = import.meta.env.VITE_X ?? 'https://x.com/qeddotfun'     // the project's x account
-export const CA = import.meta.env.VITE_CA ?? ''       // $QED, once launched
+export const CA = import.meta.env.VITE_CA ?? '6yWWbXRuAQn1ctw6SrSqcQAM4VJfNukbr1EPL7ZBMAHg'       // $QED, once launched
 export const UPLOAD = import.meta.env.VITE_UPLOAD ?? '/api/upload'
 
 export const solscan = (kind, id) =>

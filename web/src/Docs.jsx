@@ -17,7 +17,8 @@ const S = [
   ['faq', 'faq'],
 ]
 
-const Addr = ({ k, kind = 'account' }) => <a className="addr" href={solscan(kind, k)} target="_blank" rel="noreferrer">{k}</a>
+// $QED lives on mainnet (meteora) whatever cluster this build points at, so its link never carries ?cluster
+const Addr = ({ k, kind = 'account' }) => <a className="addr" href={k === CA ? `https://solscan.io/${kind}/${k}` : solscan(kind, k)} target="_blank" rel="noreferrer">{k}</a>
 const src = (line) => (REPO ? `${REPO}/blob/main/program/Qed/Launchpad.lean#L${line}` : null)
 
 export function Docs() {

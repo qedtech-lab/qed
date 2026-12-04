@@ -2,6 +2,7 @@ import { useEffect, useState, lazy, Suspense } from 'react'
 import { createPortal } from 'react-dom'
 import { get, sol, pct, dest, short, ago, mcapLamports } from './chain.js'
 import { X_URL, CA, REPO, CLUSTER, solscan } from './config.js'
+import { PlatformCoin } from './PlatformCoin.jsx'
 import { Island } from './Island.jsx'
 import proofs from './proofs.json'
 import { Coins, CoinPage } from './Coin.jsx'
@@ -131,6 +132,7 @@ function Landing() {
     <main className="land">
       <section className="sec live">
         <div className="dots" aria-hidden="true" />
+        <PlatformCoin />
         <div className="sech"><h2>live coins{CLUSTER !== 'mainnet' && <span className="net">test network</span>}</h2><A className="more" to="/coins">all coins →</A></div>
         <div className="glass board">
         {coins === null ? <div className="rows ghostrows" aria-busy="true">{Array.from({ length: 5 }, (_, i) => <div key={i} className="rw sk" />)}</div>

@@ -4,6 +4,7 @@ import { get, sol, tokens, pct, dest, short, ago, mcapLamports, priceLamports, q
 import { solscan } from './config.js'
 import { A, CoinRows, useCoins } from './App.jsx'
 import { ConnectButton } from './wallet.jsx'
+import { PlatformCoin } from './PlatformCoin.jsx'
 
 function LaunchCard() {
   return (
@@ -29,6 +30,7 @@ export function Coins() {
   return (
     <main className="page">
       <div className="sech"><h1 className="ph">coins</h1><A className="btn" to="/launch">launch a coin</A></div>
+      <PlatformCoin />
       <input className="search" placeholder="search by name or ticker" value={f} onChange={(e) => setF(e.target.value)} aria-label="search coins" />
       {list === null ? <div className="rows ghostrows" aria-busy="true">{Array.from({ length: 6 }, (_, i) => <div key={i} className="rw sk" />)}</div>
         : list.length ? <div className="cwrap"><div className="glass board"><CoinRows coins={list} /></div><LaunchCard /></div>
